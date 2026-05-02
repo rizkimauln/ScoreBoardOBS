@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Score Admin Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #181818;
+            color: #eee;
+            margin: 0;
+            padding: 10px;
+            font-size: 11px;
+            overflow-x: hidden;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .teams-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .card {
+            background: #2b2b2b;
+            border: 1px solid #444;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h3 {
+            margin: 0 0 8px 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            width: 100%;
+            border-bottom: 1px solid #3a3a3a;
+            padding-bottom: 4px;
+        }
+
+        /* TIMER */
+        .timer-display {
+            font-size: 36px;
+            font-weight: 700;
+            color: #00e676;
+            font-family: monospace;
+            letter-spacing: 2px;
+            background: #111;
+            padding: 5px 20px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            margin-bottom: 8px;
+            min-width: 120px;
+        }
+
+        .timer-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .input-menit {
+            width: 35px;
+            height: 26px;
+            background: #111;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 3px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-mini {
+            font-size: 10px;
+            padding: 0 8px;
+            height: 28px;
+            background: #0277bd;
+        }
+
+        .btn-action-group {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .btn-big {
+            height: 32px;
+            font-size: 11px;
+            padding: 0 15px;
+        }
+
+        .bg-start {
+            background: #2e7d32;
+        }
+
+        .bg-stop {
+            background: #f9a825;
+            color: #000;
+        }
+
+        .bg-reset {
+            background: #c62828;
+        }
+
+        /* STATUS & EXTRA TIME INPUT */
+        .status-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.3fr;
+            /* Kolom ke-3 lebih lebar untuk input */
+            gap: 5px;
+            width: 100%;
+            border-top: 1px dashed #444;
+            padding-top: 8px;
+        }
+
+        .btn-status {
+            background: #444;
+            font-size: 10px;
+            padding: 5px;
+            border: 1px solid #555;
+            height: 30px;
+        }
+
+        .btn-status:hover {
+            background: #555;
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Grup Input Extra Time */
+        .extra-group {
+            display: flex;
+            gap: 2px;
+        }
+
+        .input-extra {
+            width: 30px;
+            height: 28px;
+            background: #111;
+            color: #f9a825;
+            border: 1px solid #555;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            margin: 0;
+            /* Override default inputs */
+        }
+
+        .btn-extra {
+            flex: 1;
+            background: #444;
+            border: 1px solid #555;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-extra:hover {
+            background: #555;
+        }
+
+        /* TEAMS */
+        input[type="text"] {
+            width: 90%;
+            background: #151515;
+            border: 1px solid #555;
+            color: white;
+            padding: 6px;
+            text-align: center;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .score-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .score-val {
+            font-size: 28px !important;
+            width: 55px !important;
+            height: 40px;
+            font-weight: 700;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            text-align: center;
+            padding: 0;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            color: white;
+            transition: 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .btn-score {
+            width: 35px;
+            height: 40px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-plus {
+            background: #2e7d32;
+        }
+
+        .btn-min {
+            background: #c62828;
+        }
+
+        .logo-area {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: auto;
+            border-top: 1px dashed #444;
+            padding-top: 8px;
+        }
+
+        .input-file-hidden {
+            display: none;
+        }
+
+        .btn-upload-icon {
+            width: 100%;
+            height: 28px;
+            background: #333;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 1px solid #555;
+            color: #aaa;
+            font-size: 10px;
+        }
+
+        .icon-svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .preview-container {
+            display: none;
+            position: relative;
+            width: 45px;
+            height: 45px;
+        }
+
+        .logo-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            background: #000;
+            border: 1px solid #00e676;
+        }
+
+        .btn-delete-logo {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 18px;
+            height: 18px;
+            background: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            border: 2px solid #2b2b2b;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .credit {
+            text-align: center;
+            font-size: 11px;
+            color: #777;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #333;
+        }
+
+        .credit a {
+            color: #00e676;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .credit a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="card">
+            <h3>TIMER CONTROL</h3>
+            <div id="displayTime" class="timer-display">00:00</div>
+
+            <div class="timer-controls-row">
+                <input type="number" id="inputMenit" class="input-menit" value="0">
+                <span style="font-size:10px; color:#aaa;">Min</span>
+                <button class="btn-mini" onclick="setMenit()">SET START</button>
+            </div>
+            <div class="btn-action-group">
+                <button class="btn-big bg-start" onclick="startTimer()">START</button>
+                <button class="btn-big bg-stop" onclick="pauseTimer()">STOP</button>
+                <button class="btn-big bg-reset" onclick="resetTimer()">RESET</button>
+            </div>
+
+            <div class="status-group">
+                <button class="btn-status" onclick="setMatchStatus('HALF TIME')">HALF TIME</button>
+                <button class="btn-status" onclick="setMatchStatus('FULL TIME')">FULL TIME</button>
+
+                <div class="extra-group">
+                    <input type="number" id="inputExtra" class="input-extra" placeholder="0">
+                    <button class="btn-extra" onclick="setExtraTime()">+ TIME</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="teams-row">
+            <div class="card">
+                <h3>HOME</h3>
+                <input type="text" id="nameA" value="HOME" oninput="pushData()">
+                <div class="score-wrapper">
+                    <button class="btn-score btn-min" onclick="modScore('A', -1)">-</button>
+                    <input type="number" id="scoreA" class="score-val" value="0" readonly>
+                    <button class="btn-score btn-plus" onclick="modScore('A', 1)">+</button>
+                </div>
+                <div class="logo-area">
+                    <label for="logoA" class="btn-upload-icon" id="labelA"><svg class="icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6h-2.5L15.5 4h-7L6.5 6H4zm8 11a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                        </svg> Logo</label>
+                    <input type="file" id="logoA" class="input-file-hidden" accept="image/*" onchange="handleLogo('A')">
+                    <div id="previewBoxA" class="preview-container"><img id="imgA" class="logo-preview">
+                        <div class="btn-delete-logo" onclick="removeLogo('A')">✕</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>AWAY</h3>
+                <input type="text" id="nameB" value="AWAY" oninput="pushData()">
+                <div class="score-wrapper">
+                    <button class="btn-score btn-min" onclick="modScore('B', -1)">-</button>
+                    <input type="number" id="scoreB" class="score-val" value="0" readonly>
+                    <button class="btn-score btn-plus" onclick="modScore('B', 1)">+</button>
+                </div>
+                <div class="logo-area">
+                    <label for="logoB" class="btn-upload-icon" id="labelB"><svg class="icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6h-2.5L15.5 4h-7L6.5 6H4zm8 11a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                        </svg> Logo</label>
+                    <input type="file" id="logoB" class="input-file-hidden" accept="image/*" onchange="handleLogo('B')">
+                    <div id="previewBoxB" class="preview-container"><img id="imgB" class="logo-preview">
+                        <div class="btn-delete-logo" onclick="removeLogo('B')">✕</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="credit">
+            Score Admin Pro &bull; Created by <a href="https://github.com/rizkimauln" target="_blank">Rizki Maulana</a>
+        </div>
+    </div>
+
+    <script>
+        const bc = new BroadcastChannel('obs_score_v2');
+        let state = { nameA: "HOME", scoreA: 0, logoA: null, nameB: "AWAY", scoreB: 0, logoB: null, timerStr: "00:00", extra: "" };
+        let timerInterval = null; let totalSeconds = 0;
+
+        function formatTime(s) {
+            let m = Math.floor(s / 60).toString().padStart(2, '0');
+            let sec = (s % 60).toString().padStart(2, '0');
+            return `${m}:${sec}`;
+        }
+        function updateDisplay(customText = null) {
+            const str = customText ? customText : formatTime(totalSeconds);
+            document.getElementById('displayTime').innerText = str;
+            state.timerStr = str;
+            pushData();
+        }
+        function setMenit() {
+            pauseTimer(); clearExtra();
+            let m = parseInt(document.getElementById('inputMenit').value) || 0;
+            totalSeconds = m * 60; updateDisplay();
+        }
+        function startTimer() {
+            if (timerInterval) return;
+            clearExtra();
+            timerInterval = setInterval(() => { totalSeconds++; updateDisplay(); }, 1000);
+        }
+        function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
+        function resetTimer() { pauseTimer(); clearExtra(); totalSeconds = 0; updateDisplay(); }
+
+        function setMatchStatus(statusText) {
+            pauseTimer(); clearExtra();
+            updateDisplay(statusText);
+        }
+
+        // --- LOGIKA BARU EXTRA TIME ---
+        function setExtraTime() {
+            // Ambil angka dari input
+            let val = document.getElementById('inputExtra').value;
+
+            // Validasi: Jika ada angka dan lebih dari 0
+            if (val && val > 0) {
+                // Otomatis tambahkan tanda "+"
+                state.extra = "+" + val;
+                pushData();
+            } else {
+                // Jika kosong/0, sembunyikan extra time
+                clearExtra();
+            }
+        }
+
+        function clearExtra() {
+            state.extra = "";
+            document.getElementById('inputExtra').value = ""; // Reset input
+            pushData();
+        }
+
+        function modScore(team, val) {
+            let id = team === 'A' ? 'scoreA' : 'scoreB';
+            let el = document.getElementById(id);
+            let result = parseInt(el.value) + val;
+            if (result < 0) result = 0;
+            el.value = result;
+            if (team === 'A') state.scoreA = result; else state.scoreB = result;
+            pushData();
+        }
+        function handleLogo(team) {
+            let inputId = team === 'A' ? 'logoA' : 'logoB';
+            let labelId = team === 'A' ? 'labelA' : 'labelB';
+            let boxId = team === 'A' ? 'previewBoxA' : 'previewBoxB';
+            let imgId = team === 'A' ? 'imgA' : 'imgB';
+            let input = document.getElementById(inputId);
+            if (input.files && input.files[0]) {
+                let reader = new FileReader();
+                reader.onload = (e) => {
+                    if (team === 'A') state.logoA = e.target.result; else state.logoB = e.target.result;
+                    document.getElementById(labelId).style.display = 'none';
+                    document.getElementById(boxId).style.display = 'block';
+                    document.getElementById(imgId).src = e.target.result;
+                    pushData();
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        function removeLogo(team) {
+            document.getElementById(team === 'A' ? 'logoA' : 'logoB').value = "";
+            document.getElementById(team === 'A' ? 'labelA' : 'labelB').style.display = 'flex';
+            document.getElementById(team === 'A' ? 'previewBoxA' : 'previewBoxB').style.display = 'none';
+            if (team === 'A') state.logoA = ""; else state.logoB = "";
+            pushData();
+        }
+        function pushData() {
+            state.nameA = document.getElementById('nameA').value;
+            state.nameB = document.getElementById('nameB').value;
+            bc.postMessage(state);
+        }
+        updateDisplay();
+    </script>
+</body>
+
+</html>

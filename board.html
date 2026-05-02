@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Scoreboard Final</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Oswald:wght@500;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: transparent;
+        }
+
+        .board-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+        }
+
+        :root {
+            --skew-angle: -12deg;
+            --unskew-angle: 12deg;
+        }
+
+        /* Container Utama */
+        .scoreboard {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(20, 20, 25, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transform: skewX(var(--skew-angle));
+            padding: 10px 20px;
+        }
+
+        /* TEAM */
+        .team-container {
+            display: flex;
+            align-items: center;
+            width: 280px;
+            position: relative;
+            justify-content: center;
+        }
+
+        .team-home {
+            margin-right: 5px;
+        }
+
+        .team-away {
+            margin-left: 5px;
+        }
+
+        .accent-bar {
+            position: absolute;
+            bottom: -5px;
+            height: 4px;
+            width: 100%;
+            opacity: 0.8;
+            border-radius: 2px;
+        }
+
+        .bar-home {
+            background: #00d2ff;
+        }
+
+        .bar-away {
+            background: #ff0055;
+        }
+
+        .team-name {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0 15px;
+            transform: skewX(var(--unskew-angle));
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+        }
+
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: skewX(var(--unskew-angle));
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+        }
+
+        .team-logo {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* SCORE BOX */
+        .score-box {
+            background: rgba(0, 0, 0, 0.6);
+            width: 75px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 5;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score-home {
+            margin-left: 10px;
+            border-radius: 8px 0px 0px 8px;
+            border-left: 2px solid rgba(0, 210, 255, 0.3);
+        }
+
+        .score-away {
+            margin-right: 10px;
+            border-radius: 0px 8px 8px 0px;
+            border-right: 2px solid rgba(255, 0, 85, 0.3);
+        }
+
+        .score-box span {
+            font-family: 'Oswald', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            transform: skewX(var(--unskew-angle));
+            display: inline-block;
+        }
+
+        .score-home-text {
+            color: #00d2ff;
+        }
+
+        .score-away-text {
+            color: #ff0055;
+        }
+
+        /* TIMER WRAPPER */
+        .timer-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* TIMER UTAMA */
+        .timer-container {
+            background: #fff;
+            height: 80px;
+            width: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+            position: relative;
+            z-index: 20;
+        }
+
+        .timer-text {
+            color: #111;
+            font-family: 'Oswald', sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            transform: skewX(var(--unskew-angle));
+            letter-spacing: 1px;
+        }
+
+        /* EXTRA TIME CARD (ANIMASI) */
+        .extra-time-box {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            right: 5px;
+            height: 35px;
+            background: #ff3d00;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            border-radius: 0 0 4px 4px;
+            z-index: 10;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(0);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .extra-time-box.show {
+            transform: translateY(100%);
+        }
+
+        .extra-text {
+            transform: skewX(var(--unskew-angle));
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="board-wrapper">
+        <div class="scoreboard">
+            <div class="team-container team-home">
+                <div class="logo-box"><img id="imgA" class="team-logo" src="" style="display:none;"></div>
+                <div id="nameA" class="team-name">HOME</div>
+                <div class="accent-bar bar-home"></div>
+            </div>
+
+            <div class="score-box score-home"><span id="scoreA" class="score-home-text">0</span></div>
+
+            <div class="timer-wrapper">
+                <div class="timer-container">
+                    <div id="timer" class="timer-text">00:00</div>
+                </div>
+                <div id="extraCard" class="extra-time-box"><span id="extraText" class="extra-text"></span></div>
+            </div>
+
+            <div class="score-box score-away"><span id="scoreB" class="score-away-text">0</span></div>
+
+            <div class="team-container team-away">
+                <div class="accent-bar bar-away"></div>
+                <div id="nameB" class="team-name">AWAY</div>
+                <div class="logo-box"><img id="imgB" class="team-logo" src="" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const bc = new BroadcastChannel('obs_score_v2');
+        bc.onmessage = (e) => {
+            const d = e.data;
+            if (d.nameA) document.getElementById('nameA').innerText = d.nameA;
+            if (d.nameB) document.getElementById('nameB').innerText = d.nameB;
+            if (d.scoreA !== undefined) document.getElementById('scoreA').innerText = d.scoreA;
+            if (d.scoreB !== undefined) document.getElementById('scoreB').innerText = d.scoreB;
+
+            if (d.timerStr) {
+                const t = document.getElementById('timer');
+                t.innerText = d.timerStr;
+                // Auto resize font untuk teks panjang
+                if (d.timerStr.length > 5) {
+                    t.style.fontSize = "24px"; t.style.color = "#d32f2f";
+                } else {
+                    t.style.fontSize = "38px"; t.style.color = "#111";
+                }
+            }
+
+            // Animasi Extra Time
+            const extraCard = document.getElementById('extraCard');
+            if (d.extra && d.extra !== "") {
+                document.getElementById('extraText').innerText = d.extra;
+                extraCard.classList.add('show');
+            } else {
+                extraCard.classList.remove('show');
+            }
+
+            if (d.logoA && d.logoA !== "") { const i = document.getElementById('imgA'); i.src = d.logoA; i.style.display = 'block'; }
+            else if (d.logoA === "") { document.getElementById('imgA').style.display = 'none'; }
+            if (d.logoB && d.logoB !== "") { const i = document.getElementById('imgB'); i.src = d.logoB; i.style.display = 'block'; }
+            else if (d.logoB === "") { document.getElementById('imgB').style.display = 'none'; }
+        };
+    </script>
+</body>
+
+</html>
